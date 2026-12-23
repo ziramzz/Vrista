@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VRISTA — Virtual Reality Wisata Kuliner Tradisional Ternate</title>
+  <meta name="description" content="Portal resmi VRISTA: Aplikasi Virtual Reality wisata kuliner tradisional Kota Ternate (Gohu Ikan & Sagu Lempeng Kasbi) berbasis Unity 6 & OpenXR untuk Oculus Quest 2 dan Windows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">VR</div>
+        <span>VRISTA <small>Wisata Kuliner Ternate</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#eksplorasi-3d">Eksplorasi 3D</a>
+        <a href="#kuliner">Kuliner Khas</a>
+        <a href="#galeri">Galeri VR</a>
+        <a href="#unduh">Unduh Produk</a>
+        <a href="#penelitian">MDLC & Evaluasi</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="#unduh" class="nav-cta">Unduh APK / EXE</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🌋 Wisata Kuliner Virtual Reality • Kota Ternate, Maluku Utara</span>
+          <h1>Jelajahi &amp; Masak <span class="gradient-text">Gohu Ikan</span> dan <span class="gradient-text">Sagu Lempeng Kasbi</span> dalam VR</h1>
+          <p>
+            <strong>VRISTA</strong> (<em>Virtual Reality Wisata Kuliner Ternate</em>) menghadirkan pengalaman dapur virtual 3D interaktif agar wisatawan nasional dapat mengenal sejarah, takaran bahan, hingga mempraktikkan langsung proses pengolahan kuliner ikonik Maluku Utara—mandiri di <strong>Oculus Quest 2</strong> maupun <strong>Windows PC</strong> tanpa Unity Editor.
+          </p>
+          <div class="hero-actions">
+            <a href="#eksplorasi-3d" class="btn btn-primary">✦ Putar Model 3D di Browser</a>
+            <a href="#unduh" class="btn btn-outline">⬇ Unduh Produk Jadi (APK / EXE)</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong>78,75</strong>
+              <span>Skor SUS (Good / Grade B, 20 Responden)</span>
+            </div>
+            <div class="stat-box">
+              <strong>14 / 14</strong>
+              <span>Skenario Black-Box Valid (0 Error)</span>
+            </div>
+            <div class="stat-box">
+              <strong>6 Tahap</strong>
+              <span>Metode MDLC • Unity 6 &amp; OpenXR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/images/main_menu.jpg" alt="Tampilan Menu Utama Aplikasi VRISTA di Ruang Dapur Virtual" />
+          <div class="hero-caption">
+            <span>Menu Utama VRISTA • Oculus Quest 2 &amp; PC</span>
+            <span class="pill-live">Standalone Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Model Viewer -->
+    <section class="block" id="eksplorasi-3d">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Pratinjau Interaktif Tanpa Instalasi</span>
+          <h2>Eksplorasi Aset 3D Kuliner Ternate Langsung di Browser</h2>
+          <p>Belum memiliki headset VR? Wisatawan dari seluruh Indonesia dapat langsung memutar, memperbesar, dan mempelajari detail 3D hidangan <strong>Gohu Ikan</strong>, <strong>Sagu Lempeng Kasbi</strong>, serta <strong>Cetakan Tanah Liat Forna</strong> di bawah ini.</p>
+        </div>
+
+        <div class="viewer-shell">
+          <div class="viewer-stage">
+            <model-viewer
+              id="vristaModelViewer"
+              src="assets/models/sagu_lempeng_jadi.glb"
+              poster="assets/images/sagu_finished.jpg"
+              alt="Model 3D Kuliner Tradisional Ternate VRISTA"
+              camera-controls
+              auto-rotate
+              rotation-per-second="18deg"
+              shadow-intensity="1"
+              exposure="1.05"
+              ar
+              ar-modes="webxr scene-viewer quick-look">
+            </model-viewer>
+            <div class="viewer-hint">🖱️ Geser untuk memutar 360° • Scroll/Cubit untuk zoom</div>
+          </div>
+
+          <div>
+            <div class="viewer-tabs" role="tablist">
+              <button class="model-tab active" data-model="sagu" type="button">
+                <strong>Sagu Lempeng Kasbi</strong>
+                <span>Hidangan Jadi PBR • Blender 5.3</span>
+              </button>
+              <button class="model-tab" data-model="forna" type="button">
+                <strong>Cetakan Tanah Liat Forna (4 Sekat)</strong>
+                <span>Alat Panggang Tradisional Maluku Utara</span>
+              </button>
+              <button class="model-tab" data-model="gohu" type="button">
+                <strong>Gohu Ikan Ternate</strong>
+                <span>Sashimi Khas Ternate • Ikan Tuna Segar</span>
+              </button>
+            </div>
+
+            <div class="model-info">
+              <h3 id="modelInfoTitle">Sagu Lempeng Kasbi</h3>
+              <p id="modelInfoDesc"></p>
+              <ul class="ingredient-list" id="modelInfoList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culinary Highlights -->
+    <section class="block" id="kuliner">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Studi Kasus Gastronomi Maluku Utara</span>
+          <h2>Dua Simulasi Memasak Interaktif di Dapur Virtual</h2>
+          <p>Setiap kuliner dilengkapi panel edukasi sejarah, pratinjau 3D, panduan takaran bahan secara langsung, serta transisi penyajian hidangan matang.</p>
+        </div>
+
+        <div class="culinary-grid">
+          <article class="culinary-card">
+            <img src="assets/images/gohu_finished.jpg" alt="Hasil akhir simulasi memasak Gohu Ikan di VRISTA" loading="lazy" />
+            <div class="culinary-body">
+              <span class="badge-chip">Kuliner Bahari • Acid Curing</span>
+              <h3>Gohu Ikan Ternate</h3>
+              <p>Pengguna meracik langsung 8 bahan segar (tuna dadu, bawang merah, cabai/rica, kemangi, kacang tanah goreng, taburan garam, perasan lemon cina 4 tahap, dan tuangan minyak kelapa panas &gt;45° dengan shader URP), lalu mengaduk 5 putaran hingga tersaji utuh.</p>
+              <div class="step-chips">
+                <span>8 Bahan + Takaran</span>
+                <span>Shader Minyak Panas URP</span>
+                <span>Aduk 5 Putaran</span>
+                <span>Transisi Penyajian</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="culinary-card">
+            <img src="assets/images/sagu_finished.jpg" alt="Hasil akhir simulasi memasak Sagu Lempeng Kasbi di VRISTA" loading="lazy" />
+            <div class="culinary-body">
+              <span class="badge-chip warm">Pangan Lokal • Cetakan Forna</span>
+              <h3>Sagu Lempeng Kasbi</h3>
+              <p>Pengguna menuangkan Tepung Kasbi (±500 g) dan Kelapa Parut (±150–200 g) + garam ke dalam cetakan tanah liat tradisional Forna bersekat 4, memanggang dengan efek uap dan cahaya bara hangat (disertai catatan edukasi waktu panggang asli ±10–15 menit), lalu menata 4 keping matang di piring.</p>
+              <div class="step-chips">
+                <span>Cetakan Forna 4 Sekat</span>
+                <span>Efek Uap &amp; Bara</span>
+                <span>4 Keping ke Piring</span>
+                <span>Aset 3D Blender 5.3</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VR Screenshot Gallery -->
+    <section class="block" id="galeri">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Dokumentasi Implementasi</span>
+          <h2>Galeri Tampilan Aplikasi VRISTA</h2>
+          <p>Tangkapan layar langsung dari simulasi aplikasi VRISTA. Klik gambar untuk memperbesar.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="gohu" type="button">Gohu Ikan</button>
+          <button class="filter-btn" data-filter="sagu" type="button">Sagu Lempeng Kasbi</button>
+          <button class="filter-btn" data-filter="ui" type="button">Antarmuka &amp; 3D</button>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item" data-cat="ui">
+            <img src="assets/images/main_menu.jpg" alt="Menu Utama VRISTA" loading="lazy" />
+            <figcaption>Menu Utama VRISTA <small>World-Space UI • Gohu Ikan, Sagu Lempeng Kasbi, Settings, Quit</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="gohu">
+            <img src="assets/images/gohu_panel.jpg" alt="Panel Informasi Gohu Ikan" loading="lazy" />
+            <figcaption>Panel Informasi Gohu Ikan <small>Narasi sejarah budaya + pratinjau 3D hidangan</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="gohu">
+            <img src="assets/images/gohu_cooking.jpg" alt="Simulasi Memasak Gohu Ikan" loading="lazy" />
+            <figcaption>Simulasi Memasak Gohu Ikan <small>Panduan takaran bahan aktif di atas meja dapur VR</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="sagu">
+            <img src="assets/images/sagu_panel.jpg" alt="Panel Informasi Sagu Lempeng Kasbi" loading="lazy" />
+            <figcaption>Panel Informasi Sagu Lempeng Kasbi <small>Penjelasan pengolahan Forna + pratinjau 3D</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="sagu">
+            <img src="assets/images/sagu_cooking.jpg" alt="Persiapan Memasak Sagu Lempeng di Forna" loading="lazy" />
+            <figcaption>Meja Pemanggangan Sagu Lempeng <small>Cetakan Forna, Piring Kosong, Baskom Tepung &amp; Kelapa</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="sagu">
+            <img src="assets/images/sagu_baking.jpg" alt="Proses Pemanggangan di Cetakan Forna" loading="lazy" />
+            <figcaption>Proses Pemanggangan di Forna <small>Efek cahaya bara hangat + catatan edukasi durasi asli</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="sagu">
+            <img src="assets/images/sagu_finished.jpg" alt="Hasil Akhir Sagu Lempeng Kasbi" loading="lazy" />
+            <figcaption>Hasil Akhir Sagu Lempeng Kasbi <small>4 keping matang menempel rapi di piring + tombol KEMBALI</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="ui">
+            <img src="assets/images/settings_panel.jpg" alt="Panel Pengaturan Settings VRISTA" loading="lazy" />
+            <figcaption>Panel Pengaturan (Settings) <small>Volume musik/SFX, kecepatan jalan &amp; belok kamera</small></figcaption>
+          </figure>
+          <figure class="gallery-item" data-cat="ui">
+            <img src="assets/images/sagu_3d_render.jpg" alt="Render Studio 6 Aset 3D Sagu Lempeng Kasbi" loading="lazy" />
+            <figcaption>6 Aset 3D Sagu Lempeng &amp; Forna <small>Pemodelan PBR di Blender 5.3</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Standalone Products -->
+    <section class="block" id="unduh">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Distribusi Produk Jadi (Tahap Distribution MDLC)</span>
+          <h2>Unduh &amp; Jalankan Mandiri Tanpa Unity Editor</h2>
+          <p>Aplikasi VRISTA dikompilasi menjadi paket produk jadi yang berjalan penuh secara mandiri pada headset <strong>Oculus Quest 2</strong> maupun komputer <strong>Windows</strong>.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card featured">
+            <span class="badge-chip warm">Rekomendasi Utama • VR Standalone</span>
+            <h3>VRISTA untuk Oculus Quest 2 (.apk)</h3>
+            <div class="dl-meta">Android ARM64 • OpenXR • IL2CPP • Tanpa PC &amp; Tanpa Unity</div>
+            <p>Pasang langsung ke headset Meta / Oculus Quest 2 atau Quest 3 untuk pengalaman wisata kuliner 6-DoF yang sepenuhnya mandiri.</p>
+            <ol class="dl-steps">
+              <li>Unduh berkas <strong>VRISTA.apk</strong> dari GitHub Releases.</li>
+              <li>Hubungkan Quest 2 via USB (<em>Developer Mode</em> aktif) lalu pasang lewat <strong>SideQuest</strong> atau perintah <code>adb install -r VRISTA.apk</code>.</li>
+              <li>Buka di headset melalui <strong>App Library → Unknown Sources → VRISTA</strong>.</li>
+            </ol>
+            <a id="btnDownloadApk" href="#" class="btn btn-primary">⬇ Unduh VRISTA.apk (Quest 2)</a>
+            <div class="dl-note">Gratis • Hosted via GitHub Releases</div>
+          </div>
+
+          <div class="dl-card">
+            <span class="badge-chip">PCVR &amp; Demonstrasi Desktop</span>
+            <h3>VRISTA untuk Windows (.exe)</h3>
+            <div class="dl-meta">Windows 64-bit • URP • Quest Link / Air Link</div>
+            <p>Versi mandiri untuk komputer/laptop Windows yang dapat langsung dijalankan tanpa memasang atau membuka Unity Editor.</p>
+            <ol class="dl-steps">
+              <li>Unduh dan ekstrak arsip <strong>VRISTA_Windows.zip</strong>.</li>
+              <li>Sambungkan Oculus Quest 2 via <strong>Quest Link / Air Link</strong> (opsional untuk mode VR penuh).</li>
+              <li>Klik dua kali <strong>VRISTA.exe</strong> untuk langsung menjalankan aplikasi.</li>
+            </ol>
+            <a id="btnDownloadExe" href="#" class="btn btn-outline">⬇ Unduh VRISTA_Windows.zip (.exe)</a>
+            <div class="dl-note">Cocok untuk demonstrasi pameran &amp; sidang</div>
+          </div>
+
+          <div class="qr-card">
+            <span class="badge-chip">Akses Cepat HP</span>
+            <h4>QR Code Portal VRISTA</h4>
+            <div class="qr-box">
+              <img id="qrImage" alt="QR Code menuju Portal VRISTA" />
+            </div>
+            <div class="qr-url" id="qrUrlText"></div>
+            <p style="font-size:0.78rem;color:var(--text-muted);">Scan dari HP untuk membuka pratinjau 3D &amp; halaman unduhan VRISTA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research / MDLC Summary -->
+    <section class="block" id="penelitian">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Metodologi Pengembangan</span>
+          <h2>Dikembangkan dengan 6 Tahapan MDLC</h2>
+          <p>Ringkasan penerapan metode <em>Multimedia Development Life Cycle</em> (MDLC) pada penelitian skripsi Program Studi Informatika, Fakultas Teknik, Universitas Khairun.</p>
+        </div>
+
+        <div class="mdlc-grid">
+          <div class="mdlc-step">
+            <span class="mdlc-num">01</span>
+            <h4>Concept</h4>
+            <p>Perumusan konsep VRISTA sebagai media promosi &amp; edukasi wisata kuliner Ternate (Gohu Ikan &amp; Sagu Lempeng Kasbi) untuk wisatawan.</p>
+          </div>
+          <div class="mdlc-step">
+            <span class="mdlc-num">02</span>
+            <h4>Design</h4>
+            <p>Perancangan UI <em>World-Space</em>, Use Case Diagram, Activity Diagram, dan Storyboard alur memasak interaktif kedua kuliner.</p>
+          </div>
+          <div class="mdlc-step">
+            <span class="mdlc-num">03</span>
+            <h4>Material Collecting</h4>
+            <p>Pemodelan 3D PBR di Blender 5.3 (Forna, Sagu Lempeng, bahan dapur), Meshy AI, sprite UI, shader minyak URP, dan audio dapur.</p>
+          </div>
+          <div class="mdlc-step">
+            <span class="mdlc-num">04</span>
+            <h4>Assembly</h4>
+            <p>Perakitan <em>single-scene</em> pada Unity 6000.3.30f1 (URP + OpenXR), isolasi grup kuliner, stabilisasi kamera tinggi pengguna, &amp; 18 skrip C#.</p>
+          </div>
+          <div class="mdlc-step">
+            <span class="mdlc-num">05</span>
+            <h4>Testing</h4>
+            <p>Pengujian Black-Box 14/14 skenario valid (0 error) serta evaluasi usability SUS pada 20 responden dengan skor rata-rata <strong>78,75 (Good)</strong>.</p>
+          </div>
+          <div class="mdlc-step">
+            <span class="mdlc-num">06</span>
+            <h4>Distribution</h4>
+            <p>Kompilasi produk jadi mandiri (.apk Quest 2 &amp; .exe Windows) dan publikasi terbuka melalui Portal Web GitHub Pages &amp; GitHub Releases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text-main);">VRISTA — Virtual Reality Wisata Kuliner Tradisional Ternate</strong>
+        <div>Penelitian Skripsi oleh Muhammad Ramzi Marasabessy (NPM 07352211131) • Teknik Informatika, Universitas Khairun (2026)</div>
+      </div>
+      <div>Gohu Ikan &amp; Sagu Lempeng Kasbi • Unity 6000.3.30f1 • OpenXR</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
